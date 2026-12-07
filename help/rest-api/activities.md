@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # 活動
@@ -373,7 +373,7 @@ GET /rest/v1/activities/external/type/{apiName}/describe.json
 
 - **篩選器名稱：**&#x200B;以第三人稱過去式提供人類看得懂的唯一名稱，例如「已出席活動」。 LaunchPoint合作夥伴應包含其公司名稱，例如「已出席的網路研討會 — Acme公司」。
 
-- **主要屬性：**&#x200B;選取活動型別的最重要欄位。 若為「已出席的活動」活動，此欄位是活動名稱。 根據預設，主要屬性會在活動型別的每個觸發程式或篩選器中顯示為引數。 其值也會顯示在人員的活動記錄中，不需要向下切入活動。
+- **主要屬性：** Select是活動型別最重要的欄位。 若為「已出席的活動」活動，此欄位是活動名稱。 根據預設，主要屬性會在活動型別的每個觸發程式或篩選器中顯示為引數。 其值也會顯示在人員的活動記錄中，不需要向下切入活動。
 
 新的自訂活動型別會建立為草稿。 在新增該型別的活動記錄之前核准型別。 更新會套用至草稿版本，而且必須先經過核准，才會出現在即時版本中。 在自訂活動型別獲得核准且使用中後，無法變更前面的欄位。
 
@@ -668,7 +668,15 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
 
 輸入成員是活動物件的陣列。 您一次最多可以提交300筆活動記錄。
 
-需要`leadId`、`activityDate`、`activityTypeId`、`primaryAttributeValue`和屬性成員。 屬性陣列必須包含非主要屬性。 請為其指定名稱（欄位名稱）或apiName （API名稱），並為要設定的值指定值。
+每個輸入活動都需要下列欄位：
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+若要設定次要屬性，請將其包含在具有`apiName` （屬性的API名稱）和`value`的`attributes`陣列中。 使用`apiName`，而不是顯示名稱或`name`欄位。
 
 ```http
 POST /rest/v1/activities/external.json
