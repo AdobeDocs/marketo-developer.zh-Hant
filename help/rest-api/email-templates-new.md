@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # 電子郵件範本
 
@@ -26,7 +26,19 @@ ht-degree: 8%
 
 如需完整API結構描述，請參閱[電子郵件範本端點參考](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New))。
 
-使用新電子郵件設計工具建立的電子郵件範本可能會出現在v1電子郵件範本端點回應中，例如[取得電子郵件範本](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`)。 某些欄位可能為Null或不完整。 如需完整的資產詳細資訊，請使用本文中的端點。 若要列出電子郵件範本，請使用[篩選端點](#filter) (`GET /rest/asset/v2/emailtemplate/filter`)。
+使用新電子郵件設計工具建立的電子郵件範本會顯示在v1電子郵件範本端點回應中，例如[取得電子郵件範本](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`)。 某些欄位為空白或不完整。 如需完整的資產詳細資訊，請使用本文中的端點。 若要列出電子郵件範本，請使用[篩選端點](#filter) (`GET /rest/asset/v2/emailtemplate/filter`)。
+
+其資產`id` （例如`699d693f27db741b95231274`）可識別電子郵件範本。 在路徑和下列欄位中使用此ID：
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+範本的Marketo ID在`externalId`中傳回。
+
+## 請求標頭
+
+若要驗證請求，請在`Authorization`標頭中傳送存取權杖。 如需詳細資訊，請參閱[驗證](authentication.md)。 要求也需要`x-app-type`標頭，設定為`marketo`：
 
 電子郵件範本由其資產`id` （例如`699d693f27db741b95231274`）識別。 在路徑和下列欄位中使用此ID：
 
