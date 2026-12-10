@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1342
-ht-degree: 3%
-
+source-wordcount: '1501'
+ht-degree: 2%
 ---
-
 # 資料串流
 
 >[!NOTE]
 >
->在[使用資料串流](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#)找到目前關於資料串流的資訊。
+>如需目前的Adobe I/O Events設定指示，請參閱[使用資料串流](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams)。 本頁稍後介紹的直接傳送設定與Adobe I/O Events註冊不同。
 >
 
 資料串流可以近乎即時地將大量Marketo Engage資料傳送到外部系統。 使用串流資料來支援及時決策、目標定位行銷活動、外部行銷流程和稽核。
@@ -34,7 +32,13 @@ ht-degree: 3%
 - 減少API限制警報。
 - 傳送資料而不執行大量匯出。
 
-已購買[Marketo Engage效能層套件](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835)的使用者可使用資料串流。
+若為Adobe I/O Events，[Marketo資料流先決條件](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream)需要具有IMS功能的Marketo Engage訂閱，以及效能或Ultimate層級套件。 Adobe Experience Cloud中的開發人員或系統管理員帳戶也是必要專案。 請聯絡您的Adobe代表，確認資格並請求啟用。
+
+## 開始使用Adobe I/O Events
+
+若要在Adobe Developer Console中註冊潛在客戶活動事件，請依照[設定Marketo潛在客戶活動資料流](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup)操作。
+
+如需端點需求，請參閱[Adobe I/O Events Webhook](https://developer.adobe.com/events/docs/guides/)。 本頁稍後的直接傳遞設定不是Adobe I/O Events的設定程式。
 
 ## 潛在客戶活動資料串流概觀
 
@@ -44,10 +48,10 @@ ht-degree: 3%
 
 串流可以包括：
 
-1. 變更所有銷售機會欄位和新建立的銷售機會。
-1. 所有記錄的潛在客戶活動型別。
-1. 已刪除銷售機會。
-1. 所有潛在客戶自訂物件（若有要求）。 您無法選取個別自訂物件。
+- 變更所有銷售機會欄位和新建立的銷售機會。
+- 所有記錄的潛在客戶活動型別。
+- 已刪除銷售機會。
+- 所有潛在客戶自訂物件（若有要求）。 您無法選取個別自訂物件。
 
 常見的使用案例包括：
 
@@ -187,9 +191,11 @@ Marketo通知中心可將通知傳送至電子郵件地址。 Notification Data 
 
 以下小節說明從每個資料流接收資料所需的設定。 每個資料流都需要端點設定和整合程式碼。
 
-### 潛在客戶活動資料流
+### 潛在客戶活動資料串流直接傳送
 
-潛在客戶活動資料流會傳送具有下列服務特性的已訂閱潛在客戶活動事件：
+本節說明舊版直接傳送整合，其中Adobe會設定傳送至REST端點。 若為Adobe I/O Events註冊，請改用[開始使用Adobe I/O Events](#get-started-with-adobe-io-events)。 以下服務特性和驗證選項說明的是直接傳送，而非Adobe I/O Events。
+
+直接傳遞會傳送具有下列服務特性的已訂閱潛在客戶活動事件：
 
 - 預設會每兩秒推送一次資料。
 - 每個訂閱都使用100-500筆記錄的批次。
@@ -198,7 +204,7 @@ Marketo通知中心可將通知傳送至電子郵件地址。 Notification Data 
 
 若要實施銷售機會活動資料流：
 
-1. 公開可從公用網際網路接收含JSON內文之POST請求的HTTP端點。 活動推送資料流傳送請求至：
+1. 公開可從公用網際網路接收含JSON內文之POST請求的HTTP端點。
 1. 為Adobe提供下列功能：
    1. 適用於其訂閱的Marketo Munchkin ID
    1. 步驟1中的端點URL

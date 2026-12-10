@@ -14,16 +14,16 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
 source-wordcount: '311'
 ht-degree: 0%
 ---
 # 取得銷售機會API更新
 
-自2026年9月30日起，如果目標清單包含10,000個或更多銷售機會，對[取得銷售機會活動](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET)或[取得銷售機會變更](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET)端點（包含`listId`引數）的呼叫將失敗。 端點會傳回1003錯誤代碼，指出目標靜態清單中有太多記錄。
+從2027-03-15開始，如果目標清單包含10,000個或更多銷售機會，對[取得銷售機會活動](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET)或[取得銷售機會變更](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET)個包含`listId`引數的端點進行的呼叫將會失敗。 端點會傳回1003錯誤代碼，指出目標靜態清單中有太多記錄。
 
-此變更會影響一或多個最近的API呼叫。 為避免服務中斷，您可能需要在2026年9月30日前更新應用程式與Marketo的整合方式。
+此變更會影響一或多個最近的API呼叫。 為避免服務中斷，您可能需要在2027-03-15前更新應用程式與Marketo的整合方式。
 
 這些查詢通常會建立沒有潛在結果的搜尋，或在尋找結果之前逾時。 限制集合大小可改善查詢回應能力，並有助於及時完成搜尋。
 
