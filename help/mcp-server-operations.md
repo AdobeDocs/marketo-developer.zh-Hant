@@ -219,4 +219,4 @@ ht-degree: 0%
 
 目前的欄位和智慧列示計數不會建立過去的狀態。 使用保留的活動作為歷史記錄。 靜態清單事件不會建立智慧清單成員資格歷史記錄，而且遺失的事件不會證明互動從未發生。
 
-有關如何使用[!DNL Marketo] AI和[!DNL Marketo Engage] MCP伺服器處理資料的資訊，請參閱[資料資訊](https://experienceleague.adobe.com/zh-hant/docs/marketo/using/product-docs/marketo-ai/data-information)。
+有關如何使用[!DNL Marketo] AI和[!DNL Marketo Engage] MCP伺服器處理資料的資訊，請參閱[資料資訊](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information)。
